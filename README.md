@@ -1,7 +1,5 @@
 # Beatdown City Survivors Trainer
 
-**Português** · [English](#english)
-
 Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na versão da Microsoft Store e do PC Game Pass. São 18 mods em um único arquivo, sem instalação e sem pedir administrador.
 
 ![Janela do trainer com os 18 mods](interface.png)
@@ -101,40 +99,3 @@ O código está neste repositório: C#, C++, XAML e PowerShell. Para compilar, v
 ## Licença
 
 Licença [MIT](LICENSE): você pode baixar, usar, modificar e repassar o trainer, desde que **dê crédito a Vinicius**, mantendo o aviso de direitos autorais e o texto da licença. As fontes e o runtime da Microsoft têm [licenças próprias](THIRD-PARTY-NOTICES.md). Mudanças de cada versão: [CHANGELOG.md](CHANGELOG.md).
-
----
-
-## English
-
-Free trainer for playing **Beatdown City Survivors** solo and offline, for the Microsoft Store and PC Game Pass version. It has 18 mods in a single file, with no installation and no administrator rights. The table above has the English name of each mod.
-
-**[Open the guide with the interactive version](https://vinicius-96.github.io/Beatdown-City-Survivors-Trainer/)**: try the window in your browser and see what each mod does. To open it in a new tab, use Ctrl + click or the link in the **About** box.
-
-> **Independent project.** Not an official product and not affiliated with NuChallenger or Microsoft. Beatdown City Survivors belongs to its owners.
-
-| | |
-|---|---|
-| Trainer | 1.0.0 |
-| Game | 1.0.7.0, the only version accepted |
-| Store | Compatible with Microsoft Store and PC Game Pass |
-| Windows | Windows 11 |
-| Programming languages | C#, C++, XAML and PowerShell |
-
-**How to use**
-
-1. Download `BeatdownCitySurvivors_Trainer_v1.0.0.exe` from the **Releases** page of this repository.
-2. Open the trainer and the game in any order. It connects by itself.
-3. Start a run. Mods are not available in the hub.
-4. Turn mods on in the window or with the hotkeys. Num is the numeric keypad, with Num Lock on.
-
-**Good to know**
-
-- Single-player and offline only. The Steam version is not supported.
-- What you earn stays in your save: leftover money and tokens become permanent money when the run ends, and this cannot be undone.
-- It does not use the internet, collect data, change game files or ask for administrator rights.
-- The file is **not signed**, so Windows or your antivirus may warn about it or block it. Keep your protection on. See [SECURITY.md](SECURITY.md#english).
-- To remove it, delete the file and the folder `%LOCALAPPDATA%\Beatdown City Survivors Trainer`.
-
-**Source code:** it is in this repository. To build it, see [docs/BUILD.md](docs/BUILD.md#english).
-
-[MIT](LICENSE) license: you may download, use, modify and share the trainer as long as you **credit Vinicius**, keeping the copyright notice and the license text. The fonts and the Microsoft runtime have [their own licenses](THIRD-PARTY-NOTICES.md).
