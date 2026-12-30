@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\..\Trainer.props" />
+  <PropertyGroup>
+    <RootNamespace>Trainer.Games.BeatdownCitySurvivors</RootNamespace>
+    <AssemblyTitle>Beatdown City Survivors Trainer</AssemblyTitle>
+    <Description>Beatdown City Survivors Trainer</Description>
+    <ApplicationIcon>Assets\trainer.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <StartupObject>Trainer.Games.BeatdownCitySurvivors.Program</StartupObject>
+  </PropertyGroup>
+</Project>
