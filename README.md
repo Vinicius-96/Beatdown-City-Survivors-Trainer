@@ -82,7 +82,7 @@ O resultado deve ser igual a este SHA-256, sem diferença entre maiúsculas e mi
 f8614fd792fa20ba608578558acfe42950560fbbc69d6ac5106ddc542b570c46
 ```
 
-Isso prova que o arquivo é o mesmo que foi publicado, não que ele é livre de riscos. Ainda não há análise no VirusTotal.
+Isso prova que o arquivo é o mesmo que foi publicado, não que ele é livre de riscos.
 
 ## Problemas conhecidos
 
