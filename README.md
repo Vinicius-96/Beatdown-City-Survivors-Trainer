@@ -8,6 +8,8 @@ Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na ve
 
 > **Projeto independente.** Não é um produto oficial e não tem vínculo com a NuChallenger nem com a Microsoft. Beatdown City Survivors pertence aos seus donos.
 
+> **Aviso sobre o antivírus:** o trainer é novo e não tem assinatura digital, e o antivírus da Microsoft pode acusar o arquivo como vírus ou bloquear o download. Provavelmente é um alarme falso, mas a Microsoft ainda não confirmou. Se ele for bloqueado, não desligue sua proteção.
+
 ## Versões e requisitos
 
 | | |
