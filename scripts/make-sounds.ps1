@@ -1,4 +1,4 @@
-# Creates the five sounds of the trainer from plain sine waves (44.1 kHz, mono, 16 bits).
+# Creates the seven sounds of the trainer from plain sine waves (44.1 kHz, mono, 16 bits).
 $root = Resolve-Path "$PSScriptRoot\.."; $rate = 44100
 # Each note: start (s), frequency (Hz), length of the decay (s), strength.
 $sounds = [ordered]@{
@@ -7,6 +7,8 @@ $sounds = [ordered]@{
     ModOn        = 0.30, @((0.00, 880.00, 0.05, 0.8), (0.055, 1318.51, 0.08, 1.0))
     ModOff       = 0.30, @((0.00, 987.77, 0.05, 0.9), (0.055, 659.26, 0.08, 0.9))
     Reset        = 0.60, @((0.00, 1318.51, 0.05, 0.8), (0.05, 1108.73, 0.05, 0.8), (0.10, 880.00, 0.05, 0.8), (0.15, 659.26, 0.05, 0.8), (0.24, 880.00, 0.14, 1.0))
+    CharactersOpened  = 0.25, @(,(0.00, 1108.73, 0.05, 1.0))
+    CharacterUnlocked = 0.90, @((0.00, 880.00, 0.05, 0.8), (0.07, 1108.73, 0.05, 0.8), (0.14, 1318.51, 0.06, 0.9), (0.21, 1760.00, 0.22, 1.0))
 }
 foreach ($name in $sounds.Keys) {
     $length, $notes = $sounds[$name]; $count = [int]($length * $rate); $wave = [double[]]::new($count)

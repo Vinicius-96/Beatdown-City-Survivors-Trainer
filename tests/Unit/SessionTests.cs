@@ -181,6 +181,31 @@ public sealed class SessionTests : IDisposable
     }
 
     [Fact]
+    public void Unlocking_a_character_has_its_own_sound_and_a_refused_one_has_none()
+    {
+        _memory[Paths.CharacterMission("Doseone")] = 0;
+        _session.Unlock("Doseone"); // no game yet
+        Connect();
+        _session.Unlock("Doseone");
+        _session.Unlock("Doseone"); // already done
+        Until(() => Sounds().Length >= 2);
+        Thread.Sleep(50);
+        Assert.Equal([SoundCue.Connected, SoundCue.CharacterUnlocked], Sounds());
+    }
+
+    [Fact]
+    public void The_list_of_characters_tells_when_it_opens_and_only_then()
+    {
+        var characters = new Trainer.UI.ViewModels.CharactersViewModel(_session);
+        var opened = 0;
+        characters.Opened += () => opened++;
+        characters.OpenCommand.Execute(null);
+        characters.OpenCommand.Execute(null); // already open
+        characters.CloseCommand.Execute(null);
+        Assert.Equal(1, opened);
+    }
+
+    [Fact]
     public void Knows_the_package_by_its_full_name()
     {
         Assert.Equal((Program.PackageFamily, new Version(1, 0, 7, 0)), PackagedGameDetector.Parse("NuchallengerLLC.203282BAF8B26_1.0.7.0_x64__37yyt105ky0x2"));

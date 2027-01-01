@@ -14,7 +14,7 @@ As fontes também estão no guia (`index.html`). The fonts are also in the guide
 
 Os sons foram criados para o trainer. Nenhum arquivo do jogo vai dentro do programa: a capa que aparece na janela é lida do jogo instalado. The sounds were made for the trainer. No game file is included in the program: the cover in the window is read from the installed game.
 
-A capa também aparece no guia e em `interface.png`, só para mostrar como é a janela. Ela pertence aos donos de Beatdown City Survivors e não está sob a licença MIT deste projeto. The cover also appears in the guide and in `interface.png`, only to show what the window looks like. It belongs to the owners of Beatdown City Survivors and is not under the MIT license of this project.
+A capa também aparece no guia e em `janela.png`, só para mostrar como é a janela. Ela pertence aos donos de Beatdown City Survivors e não está sob a licença MIT deste projeto. The cover also appears in the guide and in `janela.png`, only to show what the window looks like. It belongs to the owners of Beatdown City Survivors and is not under the MIT license of this project.
 
 ## SIL Open Font License 1.1
 

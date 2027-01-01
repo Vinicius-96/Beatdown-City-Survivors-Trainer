@@ -2,7 +2,7 @@ using Trainer.Core.ProcessManagement;
 
 namespace Trainer.Core.Sounds;
 
-public enum SoundCue { Connected, Disconnected, ModOn, ModOff, Reset }
+public enum SoundCue { Connected, Disconnected, ModOn, ModOff, Reset, CharactersOpened, CharacterUnlocked }
 
 /// <summary>
 /// Decides which sound tells what just happened. Each event gives one sound: disconnecting or
@@ -21,12 +21,14 @@ public sealed class SoundCues : IDisposable
         (_session, _play) = (session, play);
         _session.Changed += OnChanged;
         _session.WasReset += OnReset;
+        _session.WasUnlocked += OnUnlocked;
     }
 
     public void Dispose()
     {
         _session.Changed -= OnChanged;
         _session.WasReset -= OnReset;
+        _session.WasUnlocked -= OnUnlocked;
     }
 
     private void OnReset()
@@ -38,6 +40,8 @@ public sealed class SoundCues : IDisposable
         }
         _play(SoundCue.Reset);
     }
+
+    private void OnUnlocked() => _play(SoundCue.CharacterUnlocked);
 
     private void OnChanged()
     {

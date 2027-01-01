@@ -2,7 +2,7 @@
 
 Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na versão da Microsoft Store e do PC Game Pass. São 18 mods e a opção de liberar personagens, em um único arquivo, sem instalação e sem pedir administrador.
 
-![Janela do trainer com os 18 mods](interface.png)
+![Janela do trainer com os 18 mods](janela.png)
 
 **[Abrir o guia com a versão interativa](https://vinicius-96.github.io/Beatdown-City-Survivors-Trainer/)**: experimente a janela no navegador e veja o que cada mod faz. Para abrir em outra guia, use Ctrl + clique ou o link do quadro **About**.
 
@@ -15,13 +15,13 @@ Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na ve
 | | |
 |---|---|
 | Trainer | 1.1.0 |
-| Jogo | 1.0.8.0 e 1.0.7.0 |
+| Jogo | 1.0.8.0 |
 | Loja | Compatível com Microsoft Store e PC Game Pass |
 | Windows | Windows 11 |
 | Idiomas | Português e inglês |
 | Linguagens de programação | C#, C++, XAML e PowerShell |
 
-A janela mostra a versão do jogo assim que se conecta. Em qualquer outra versão, os mods ficam desligados de propósito. A versão da Steam não é compatível.
+A janela mostra a versão do jogo assim que se conecta. Se o jogo estiver em uma versão que o trainer não conhece, os mods ficam desligados de propósito. A versão da Steam não é compatível.
 
 ## Como usar
 
@@ -94,7 +94,7 @@ Get-FileHash .\BeatdownCitySurvivors_Trainer_v1.1.0.exe
 O resultado deve ser igual a este SHA-256, sem diferença entre maiúsculas e minúsculas:
 
 ```text
-dab16a1a7b6522f70e9894d87eb5e39568e90a44dfff540f9bd43aeb0812c2e7
+21d365f8c3529df31a134e85ed26ced8b46ad53b11a705c545f1ee0a7b5b13ea
 ```
 
 Isso prova que o arquivo é o mesmo que foi publicado, não que ele é livre de riscos.

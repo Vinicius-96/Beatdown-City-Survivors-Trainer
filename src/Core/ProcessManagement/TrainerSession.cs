@@ -78,6 +78,9 @@ public sealed class TrainerSession : ITrainerController
 
     /// <summary>All mods were turned off on request; raised before <see cref="Changed"/>.</summary>
     public event Action? WasReset;
+
+    /// <summary>A character, or anything else of <see cref="Unlockables"/>, was unlocked on request.</summary>
+    public event Action? WasUnlocked;
     public ConnectionState State => _state.Current;
     public GuardResult Readiness => _features.Readiness;
     public IReadOnlyList<Feature> Features => _features.Features;
@@ -132,11 +135,15 @@ public sealed class TrainerSession : ITrainerController
         {
             var item = Unlockables.FirstOrDefault(u => u.Id == id);
             if (_memory is null || item is null) return false;
-            var done = item.Unlock(_memory);
-            if (done) _log.Info("Unlock", $"{id} unlocked for good");
-            else _log.Warn("Unlock", $"{id} could not be unlocked");
-            return done;
+            if (!item.Unlock(_memory))
+            {
+                _log.Warn("Unlock", $"{id} could not be unlocked");
+                return false;
+            }
+            _log.Info("Unlock", $"{id} unlocked for good");
         }
+        WasUnlocked?.Invoke();
+        return true;
     }
 
     public async Task DisposeAsync()

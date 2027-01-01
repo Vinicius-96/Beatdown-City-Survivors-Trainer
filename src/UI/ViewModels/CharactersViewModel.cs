@@ -40,6 +40,7 @@ public sealed class CharactersViewModel : ObservableObject
         UnlockCommand = new RelayCommand(_ => Unlock());
     }
 
+    public event Action? Opened;
     public IReadOnlyList<CharacterViewModel> Items { get; }
     public bool HasItems => Items.Count > 0;
     public ICommand OpenCommand { get; }
@@ -55,7 +56,9 @@ public sealed class CharactersViewModel : ObservableObject
             if (!Set(ref _isOpen, value)) return;
             (Selected, _result) = (null, null);
             _timer.IsEnabled = value;
-            if (value) Refresh();
+            if (!value) return;
+            Refresh();
+            Opened?.Invoke();
         }
     }
 

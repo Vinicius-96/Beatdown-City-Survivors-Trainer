@@ -91,6 +91,7 @@ public sealed partial class TrainerHost
         var installed = trainer.FindInstalled();
         _viewModel = new MainViewModel(trainer.GameName, trainer.Version.ToString(3), _session, _localization,
             CoverArt.Load([System.IO.Path.Combine(root, _gameFile + ".cover.png"), installed is null ? null : System.IO.Path.Combine(installed.Folder, trainer.CoverFile)], _log));
+        _viewModel.Characters.Opened += () => _sounds.Play(SoundCue.CharactersOpened);
         _window = new TrainerWindow(_viewModel);
         RestorePosition();
         _window.SourceInitialized += (_, _) => SetUpHotkeys();
