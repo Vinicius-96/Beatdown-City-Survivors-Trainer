@@ -54,19 +54,49 @@ public sealed class WindowTests
         var features = Mods.Create();
         foreach (var feature in features.Take(4)) feature.IsEnabled = true;
         features[2].Value = 5;
-        var controller = new Controller(features, new DetectedGame(30616, Program.PackageFamily, new Version(1, 0, 7, 0), "BDC Survivors.exe"));
+        var controller = new Controller(features, new DetectedGame(30616, Program.PackageFamily, new Version(1, 0, 8, 0), "BDC Survivors.exe")) { Unlockables = Characters.All };
         var cover = InstalledPackage.Find(Program.PackageFamily) is { } game ? CoverArt.Load([Path.Combine(game.Folder, Program.Definition.CoverFile)], new Quiet()) : null;
-        var window = new TrainerWindow(new MainViewModel(Program.Definition.GameName, "1.0.0", controller, localization, cover), 2000);
+        var window = new TrainerWindow(new MainViewModel(Program.Definition.GameName, Program.Definition.Version.ToString(3), controller, localization, cover), 2000);
         Save(Draw(window, 2), $"window-{language}");
-        // For the README: without the cover, which belongs to the game.
-        Save(Draw(new TrainerWindow(new MainViewModel(Program.Definition.GameName, "1.0.0", controller, localization), 2000), 2), $"readme-{language}");
+        // Without the cover, which belongs to the game.
+        Save(Draw(new TrainerWindow(new MainViewModel(Program.Definition.GameName, Program.Definition.Version.ToString(3), controller, localization), 2000), 2), $"readme-{language}");
+        Fits(window);
+
+        // The panel of the characters, in each of its moments.
+        var main = (MainViewModel)window.DataContext;
+        foreach (var moment in new[] { "waiting", "choose", "done", "none" })
+        {
+            main.Characters.IsOpen = false;
+            controller.Unlocks = id => moment == "waiting" ? UnlockState.Unknown : moment != "none" && id is "Shibuya" or "Cat3" or "Cat4" or "Mike" or "Skech" or "Doseone" ? UnlockState.Locked : UnlockState.Unlocked;
+            main.Characters.IsOpen = true;
+            if (moment is "choose" or "done") main.Characters.Selected = main.Characters.Items.Single(i => i.Id == "Mike");
+            if (moment == "done") main.Characters.UnlockCommand.Execute(null);
+            Save(Draw(window, 2), $"characters-{moment}-{language}");
+            Assert.EndsWith(moment, main.Characters.MessageKey, StringComparison.OrdinalIgnoreCase);
+            Assert.Equal(moment == "choose", main.Characters.CanUnlock);
+            Fits(window);
+            var list = Descendants((DependencyObject)window.Content).OfType<System.Windows.Controls.ListBox>().Single();
+            Assert.Equal(0, Descendants(list).OfType<System.Windows.Controls.ScrollViewer>().First().ScrollableHeight);
+        }
+        main.Characters.IsOpen = false;
+        var balloon = new System.Windows.Controls.ToolTip { Content = localization["Feature.FreeShop.Description"] }; // the longest one
+        balloon.Measure(new Size(800, 800));
+        balloon.Arrange(new Rect(balloon.DesiredSize));
+        Assert.InRange(balloon.ActualWidth, 100, 300);
+        var image = new RenderTargetBitmap((int)balloon.ActualWidth * 2, (int)balloon.ActualHeight * 2, 192, 192, PixelFormats.Pbgra32);
+        image.Render(balloon);
+        Save(image, $"balloon-{language}");
+    });
+
+    private static void Fits(TrainerWindow window)
+    {
         foreach (var text in Descendants((DependencyObject)window.Content).OfType<Trainer.UI.Controls.CssText>().Where(t => t.IsVisible || t.ActualWidth > 0))
         {
             var needed = new FormattedText(text.Text ?? "", System.Globalization.CultureInfo.InvariantCulture, FlowDirection.LeftToRight,
                 new Typeface(text.FontFamily, FontStyles.Normal, text.FontWeight, FontStretches.Normal), text.FontSize, Brushes.White, 1).WidthIncludingTrailingWhitespace + (text.LetterSpacing * text.Text?.Length ?? 0);
             Assert.True(needed <= text.ActualWidth + 2, $"'{text.Text}' needs {needed:0} and has {text.ActualWidth:0}");
         }
-    });
+    }
 
     [Fact]
     public void Buttons_stay_in_place_in_every_state_and_language() => Ui.Run(app =>
@@ -82,7 +112,7 @@ public sealed class WindowTests
                 var window = new TrainerWindow(new MainViewModel("Game", "1.0.0", controller, localization), 2000);
                 Draw(window, 1);
                 var content = (FrameworkElement)window.Content;
-                var buttons = Descendants(content).OfType<Trainer.UI.Controls.ActionButton>().Select(b => new Rect(b.TranslatePoint(new Point(), content), b.RenderSize)).ToList();
+                var buttons = Descendants(content).OfType<Trainer.UI.Controls.ActionButton>().Where(b => b.ActualWidth > 0).Select(b => new Rect(b.TranslatePoint(new Point(), content), b.RenderSize)).ToList();
                 Assert.Equal(2, buttons.Count);
                 Assert.Equal(buttons[0].Size, buttons[1].Size);
                 for (var i = 0; i < 2; i++) positions[i].Add(buttons[i]);
@@ -204,6 +234,7 @@ public sealed class WindowTests
                 var id = category + i;
                 app.Resources["Feature." + id] = mods[i].Name;
                 app.Resources["Feature." + id + ".Description"] = mods[i].Name;
+                app.Resources["Feature." + id + ".Summary"] = "What it does, in a few words";
                 var metadata = mods[i].Value > 0 ? FeatureMetadata.Multiplier(id, category, key(i + 1), 1, 2, 5, 10) : FeatureMetadata.Toggle(id, category, key(i + 1));
                 var feature = new HoldValueFeature(metadata, "", 0) { IsEnabled = on && mods[i].On };
                 if (on && mods[i].On && mods[i].Value > 0) feature.Value = mods[i].Value;
@@ -315,8 +346,8 @@ public sealed class WindowTests
         for (var i = 0; i < ours.Length; i += 4)
         {
             var (x, y) = (i / 4 % width / (double)scale, i / 4 / width / (double)scale);
-            if (x is >= 24 and < 139 && y is >= 82 and < 197) continue; // the cover
-            if ((x < 12 || x > 756) && (y < 12 || y > 746)) continue;   // outside of the round corners
+            if (x is >= 24 and < 139 && y is >= 78 and < 193) continue; // the cover
+            if ((x < 12 || x > 756) && (y < 12 || y > 740)) continue;   // outside of the round corners
             var difference = (Math.Abs(ours[i] - theirs[i]) + Math.Abs(ours[i + 1] - theirs[i + 1]) + Math.Abs(ours[i + 2] - theirs[i + 2])) / 3.0;
             sum += difference;
             if (difference > 64) far++;
@@ -350,6 +381,11 @@ public sealed class WindowTests
         public IReadOnlyList<Feature> Features => features;
         public int ActiveCount => features.Count(f => f.IsEnabled);
         public DetectedGame? Game => game;
+        public Version? GameVersion => game?.PackageVersion;
+        public IReadOnlyList<Unlockable> Unlockables { get; set; } = [];
+        public Func<string, UnlockState> Unlocks { get; set; } = _ => UnlockState.Unknown;
+        public IReadOnlyList<UnlockState> ReadUnlocks() => [.. Unlockables.Select(u => Unlocks(u.Id))];
+        public bool Unlock(string id) => true;
         public event Action? Changed { add { } remove { } }
         public void Toggle(string featureId) { }
         public void SetValue(string featureId, double value) { }

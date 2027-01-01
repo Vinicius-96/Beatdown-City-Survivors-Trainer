@@ -300,12 +300,20 @@ TEST_F(Il2CppTest, RefusesWhatItCannotUse) {
     ASSERT_TRUE(attach());
     for (const char* path : {"GameManager.Instance", "GameManager.Instance.title", "GameManager.Instance.big", "PlayerController.Instance._health.x"})
         EXPECT_EQ(status(path), Access::WrongType) << path;
-    EXPECT_EQ(write("GameManager.gameState", 3), Access::WrongType); // the game's own type: only read
+    EXPECT_EQ(write("GameManager.gameState", 3), Access::WrongType); // the game's own type, of unknown size: only read
     EXPECT_EQ(read("GameManager.gameState"), 6);
     for (const char* path : {"", ".", "GameManager", "GameManager.", "GameManager..x", ".x", "~", "GameManager.Instance.", "Nobody.x", "Object.m_CachedPtr",
              "GameManager.rerolls", "GameManager.Instance.gameState", "GameManager.Instance.nothing", "GameManager.Limit", "GameManager.perThread",
              "UpgradeManager.stats[", "UpgradeManager.stats[]", "UpgradeManager.stats[x]", "UpgradeManager.stats[6", "UpgradeManager.stats[6]x", "UpgradeManager.[6]"})
         EXPECT_EQ(status(path), Access::NotFound) << path;
+}
+
+TEST_F(Il2CppTest, WritesAnEnumOnlyWhenItsSizeIsCertain) {
+    ASSERT_TRUE(attach());
+    EXPECT_EQ(write("PlayerController.Instance.buffs[0].stat", 2), Access::Ok); // the amount starts right after it
+    EXPECT_EQ(read("PlayerController.Instance.buffs[0].stat"), 2);
+    EXPECT_EQ(read("PlayerController.Instance.buffs[0].amount"), -0.25);
+    EXPECT_EQ(write("PlayerController.Instance.buffs[0].stat", 2.5), Access::WriteFailed);
 }
 
 TEST_F(Il2CppTest, FollowsReplacedObjects) {

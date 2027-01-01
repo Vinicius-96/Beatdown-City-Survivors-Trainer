@@ -22,7 +22,7 @@ public sealed class SessionTests : IDisposable
     {
         _open = _memory.Open;
         _session = new TrainerSession(_detector, new Factory(id => _open(id)), Program.Catalog, new FeatureManager(Mods.Create(), new RunGuard(), _log), _log,
-            TimeSpan.FromMilliseconds(5), TimeSpan.FromMilliseconds(2));
+            TimeSpan.FromMilliseconds(5), TimeSpan.FromMilliseconds(2), unlockables: Characters.All);
         _ = new SoundCues(_session, cue => { lock (_sounds) _sounds.Add(cue); });
     }
 
@@ -57,10 +57,87 @@ public sealed class SessionTests : IDisposable
     [Fact]
     public void Refuses_an_unknown_version_without_opening_its_memory()
     {
-        _detector.Game = _detector.Game! with { PackageVersion = new Version(1, 0, 8, 0) };
+        _detector.Game = _detector.Game! with { PackageVersion = new Version(99, 0, 0, 0) }; // never a real one
         _session.Start();
         Until(() => _session.State == ConnectionState.IncompatibleVersion);
         Assert.Equal(0, _memory.Opened);
+    }
+
+    [Fact]
+    public void The_version_shown_comes_from_the_open_game_even_when_refused()
+    {
+        var game = _detector.Game;
+        _detector.Game = null;
+        _session.Start();
+        Until(() => _session.State == ConnectionState.WaitingForGame);
+        Assert.Null(_session.GameVersion);
+        _detector.Game = game! with { PackageVersion = new Version(99, 0, 0, 0) };
+        Until(() => _session.State == ConnectionState.IncompatibleVersion);
+        Assert.Equal(new Version(99, 0, 0, 0), _session.GameVersion);
+        _detector.Game = null;
+        Until(() => _session.GameVersion is null);
+        _detector.Game = game;
+        Until(() => _session.State == ConnectionState.Connected);
+        Assert.Equal(new Version(1, 0, 7, 0), _session.GameVersion);
+        _session.Disconnect();
+        Assert.Null(_session.GameVersion);
+    }
+
+    [Fact]
+    public void Any_locked_character_can_be_chosen()
+    {
+        var missions = Characters.All.Where(c => c.Path is not null).ToList();
+        Assert.Equal(32, missions.Count);
+        foreach (var character in missions) _memory[character.Path!] = 0;
+        Connect();
+        Assert.All(missions, c => Assert.True(_session.Unlock(c.Id)));
+        Assert.All(_session.ReadUnlocks(), state => Assert.Equal(UnlockState.Unlocked, state));
+    }
+
+    private UnlockState State(string id) => _session.ReadUnlocks()[Characters.All.ToList().FindIndex(c => c.Id == id)];
+
+    [Fact]
+    public void Unlocks_only_the_chosen_character_and_for_good()
+    {
+        _memory[Paths.CharacterMission("Doseone")] = _memory[Paths.CharacterMission("Kenny")] = 0;
+        Assert.Equal(UnlockState.Unknown, State("Doseone")); // no game yet
+        Assert.False(_session.Unlock("Doseone"));
+        Connect();
+        Assert.Equal((UnlockState.Locked, UnlockState.Locked, UnlockState.Unlocked), (State("Doseone"), State("Kenny"), State("Lisa")));
+        var expected = _memory.Snapshot();
+        expected[Paths.CharacterMission("Doseone")] = 2; // what the game itself writes
+        Assert.True(_session.Unlock("Doseone"));
+        Assert.Equal(expected, _memory.Snapshot());
+        Assert.False(_session.Unlock("Doseone")); // already done: nothing to write
+        _session.ResetAll();
+        _session.Disconnect();
+        Assert.Equal(expected, _memory.Snapshot());
+    }
+
+    [Fact]
+    public void Unlocks_every_locked_character_but_never_what_it_does_not_know()
+    {
+        _memory[Paths.CharacterMission("Cat3")] = 0;
+        _memory[Paths.CharacterMission("Kenny")] = 7; // not a state of the game
+        Connect();
+        var before = _memory.Snapshot();
+        Assert.Equal((UnlockState.Locked, UnlockState.Unknown), (State("Cat3"), State("Kenny")));
+        Assert.All(new[] { "Kenny", "Lisa", "Jeff", "nobody" }, id => Assert.False(_session.Unlock(id)));
+        Assert.Equal(before, _memory.Snapshot());
+        before[Paths.CharacterMission("Cat3")] = 2;
+        Assert.True(_session.Unlock("Cat3"));
+        Assert.Equal(before, _memory.Snapshot());
+        _memory[Paths.CharacterMission("Kenny")] = 0;
+        _memory.Unwritable = _ => true;
+        Assert.False(_session.Unlock("Kenny"));
+        Assert.Equal(UnlockState.Locked, State("Kenny"));
+    }
+
+    [Fact]
+    public void The_list_has_every_character_of_the_game()
+    {
+        Assert.Equal(35, Characters.All.Select(c => c.Id).Distinct().Count());
+        Assert.Equal(["Lisa", "Brad", "Bruce"], Characters.All.Where(c => c.Path is null).Select(c => c.Id));
     }
 
     [Fact]

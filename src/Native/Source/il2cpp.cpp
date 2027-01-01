@@ -238,8 +238,15 @@ std::optional<Il2Cpp::Field> Il2Cpp::field_of(const Process& process, std::uint6
             if (!type) return std::nullopt;
             std::optional<Field> found;
             // A constant has no place in memory, and a negative position means one per thread.
-            if (!(type->attributes & kFieldLiteral) && field.offset >= 0)
+            if (!(type->attributes & kFieldLiteral) && field.offset >= 0) {
                 found = Field{current, field.offset, static_cast<Kind>(type->kind), (type->attributes & kFieldStatic) != 0};
+                // The engine does not say how large a type of the game is here, but the next variable of the object does.
+                found->is_whole = !found->is_static && found->kind == Kind::ValueType &&
+                    std::ranges::any_of(fields, [&](const FieldInfo& next) {
+                        const auto other = next.offset == field.offset + 4 ? process.read<TypeInfo>(next.type) : std::nullopt;
+                        return other && !(other->attributes & (kFieldLiteral | kFieldStatic));
+                    });
+            }
             return fields_.emplace(std::move(key), found).first->second;
         }
         current = head->parent;
@@ -291,7 +298,7 @@ Il2Cpp::Place Il2Cpp::locate(const Process& process, std::string_view path) {
         if (!field || field->is_static != (object == 0)) return {};
         const auto start = object ? std::optional(object) : process.read<std::uint64_t>(field->owner + kClassStatics);
         if (!start || *start == 0) return {};
-        Place place{Access::Ok, *start + static_cast<std::uint32_t>(field->offset), field->kind};
+        Place place{Access::Ok, *start + static_cast<std::uint32_t>(field->offset), field->kind, field->is_whole};
 
         if (key) {
             if (!is_reference(place.kind)) return {Access::WrongType};
@@ -411,7 +418,8 @@ Access Il2Cpp::write(const Process& process, std::string_view path, double value
         case Kind::UInt32: return as(std::uint32_t{});
         case Kind::Single: return as(float{});
         case Kind::Double: return as(double{});
-        default: return Access::WrongType; // a value of the game's own type is only read
+        case Kind::ValueType: return place.is_whole ? as(std::int32_t{}) : Access::WrongType; // an enum
+        default: return Access::WrongType;
     }
 }
 

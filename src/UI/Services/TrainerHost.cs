@@ -20,7 +20,7 @@ namespace Trainer.UI.Services;
 public sealed record TrainerDefinition(
     string Id, string GameName, Version Version,
     Func<IGameDetector> CreateDetector, IGameMemoryFactory Memory, CompatibilityCatalog Catalog,
-    Func<IReadOnlyList<Feature>> CreateFeatures, ISessionGuard Guard, Func<InstalledPackage?> FindInstalled, string CoverFile);
+    Func<IReadOnlyList<Feature>> CreateFeatures, ISessionGuard Guard, IReadOnlyList<Unlockable> Unlockables, Func<InstalledPackage?> FindInstalled, string CoverFile);
 
 /// <summary>Wires the shared services together and owns their lifetime.</summary>
 public sealed partial class TrainerHost
@@ -85,12 +85,12 @@ public sealed partial class TrainerHost
 
         var features = new FeatureManager(trainer.CreateFeatures(), trainer.Guard, _log);
         _session = new TrainerSession(trainer.CreateDetector(), trainer.Memory, trainer.Catalog, features, _log,
-            journal: new RestoreJournal(_settings, RestoreGuard.NoteName(trainer.Id), _log));
+            journal: new RestoreJournal(_settings, RestoreGuard.NoteName(trainer.Id), _log), unlockables: trainer.Unlockables);
         _sounds = new SoundPlayerService(_log);
         _cues = new SoundCues(_session, _sounds.Play);
         var installed = trainer.FindInstalled();
         _viewModel = new MainViewModel(trainer.GameName, trainer.Version.ToString(3), _session, _localization,
-            CoverArt.Load([System.IO.Path.Combine(root, _gameFile + ".cover.png"), installed is null ? null : System.IO.Path.Combine(installed.Folder, trainer.CoverFile)], _log), installed?.Version);
+            CoverArt.Load([System.IO.Path.Combine(root, _gameFile + ".cover.png"), installed is null ? null : System.IO.Path.Combine(installed.Folder, trainer.CoverFile)], _log));
         _window = new TrainerWindow(_viewModel);
         RestorePosition();
         _window.SourceInitialized += (_, _) => SetUpHotkeys();

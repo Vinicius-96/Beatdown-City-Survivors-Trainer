@@ -21,6 +21,8 @@ internal static class Paths
     /// <summary>Seconds without taking hits; negative when stopped.</summary>
     public const string Invulnerable = Player + "invulnTimer.triggerTimeRemaining";
 
+    public static string CharacterMission(string character) => $"MissionTracker.status.unlock{character}.state";
+
     public const string TemporaryCount = Player + "tempUpgrades._size";
     public static string TemporaryStat(int index) => $"{Player}tempUpgrades[{index}].stat";
     public static string TemporaryAmount(int index) => $"{Player}tempUpgrades[{index}].amount";

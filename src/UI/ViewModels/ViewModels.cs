@@ -51,6 +51,7 @@ public sealed class FeatureViewModel : ObservableObject
 
     public string Id => _feature.Metadata.Id;
     public string NameKey => _feature.Metadata.NameKey;
+    public string SummaryKey => _feature.Metadata.SummaryKey;
     public string DescriptionKey => _feature.Metadata.DescriptionKey;
     public string Hotkey => _feature.Metadata.Hotkey.Label;
     public bool HasValue => _feature.Metadata.Type == FeatureType.Multiplier;
@@ -95,12 +96,12 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     private readonly ITrainerController _controller;
     private readonly LocalizationService _localization;
     private readonly Dispatcher _dispatcher;
-    private readonly Version? _installedVersion;
     private int _refreshQueued;
 
-    public MainViewModel(string gameName, string version, ITrainerController controller, LocalizationService localization, ImageSource? cover = null, Version? installedVersion = null)
+    public MainViewModel(string gameName, string version, ITrainerController controller, LocalizationService localization, ImageSource? cover = null)
     {
-        (GameName, Version, _controller, _localization, Cover, _installedVersion) = (gameName, version, controller, localization, cover, installedVersion);
+        (GameName, Version, _controller, _localization, Cover) = (gameName, version, controller, localization, cover);
+        Characters = new CharactersViewModel(controller);
         _dispatcher = Dispatcher.CurrentDispatcher;
         Categories = new ReadOnlyCollection<CategoryViewModel>([.. controller.Features
             .GroupBy(f => f.Metadata.Category)
@@ -119,8 +120,9 @@ public sealed class MainViewModel : ObservableObject, IDisposable
     /// <summary>Null hides the cover.</summary>
     public ImageSource? Cover { get; }
 
-    /// <summary>Version of the connected game or, without one, of the installed game; null hides it.</summary>
-    public string? GameVersion => (_controller.Game?.PackageVersion ?? _installedVersion)?.ToString(3);
+    /// <summary>Comes from the open game itself, so a dash until the trainer finds it.</summary>
+    public string GameVersion => _controller.GameVersion?.ToString(3) ?? "—";
+    public CharactersViewModel Characters { get; }
     public IReadOnlyList<CategoryViewModel> Categories { get; }
     public IReadOnlyList<LanguageViewModel> Languages { get; } = [.. LocalizationService.Languages.Select(l => new LanguageViewModel(l))];
     public string LanguageLabel => new LanguageViewModel(_localization.Language).Label;
@@ -149,6 +151,7 @@ public sealed class MainViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        Characters.IsOpen = false;
         _controller.Changed -= QueueRefresh;
         _localization.Changed -= OnLanguageChanged;
     }

@@ -40,19 +40,19 @@
 
     <!-- Dimensões -->
     <sys:Double x:Key="Size.WindowWidth">768</sys:Double>
-    <sys:Double x:Key="Size.WindowHeight">740</sys:Double>
+    <sys:Double x:Key="Size.WindowHeight">734</sys:Double>
     <sys:Double x:Key="Size.Cover">112</sys:Double>
     <sys:Double x:Key="Size.LogoHeight">28</sys:Double>
     <sys:Double x:Key="Size.HitTarget">44</sys:Double>
     <sys:Double x:Key="Size.IconTile">22</sys:Double>
-    <sys:Double x:Key="Size.RowHeight">50</sys:Double>
+    <sys:Double x:Key="Size.RowHeight">52</sys:Double>
     <sys:Double x:Key="Size.BadgeHeight">20</sys:Double>
     <sys:Double x:Key="Size.HotkeyWidth">54</sys:Double>
     <sys:Double x:Key="Size.HotkeyHeight">26</sys:Double>
     <sys:Double x:Key="Size.SwitchWidth">42</sys:Double>
     <sys:Double x:Key="Size.SwitchHeight">24</sys:Double>
     <sys:Double x:Key="Size.SwitchKnob">15</sys:Double>
-    <sys:Double x:Key="Size.SliderThumb">14</sys:Double>
+    <sys:Double x:Key="Size.SliderThumb">12</sys:Double>
     <sys:Double x:Key="Size.SliderTrack">4</sys:Double>
 
     <GridLength x:Key="Column.Hotkey">54</GridLength>

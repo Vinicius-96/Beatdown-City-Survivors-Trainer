@@ -35,6 +35,7 @@ internal sealed class FakeGame : GameMemory, IGameMemoryFactory
         this[Paths.PlayerBonus(Stat.Xp)] = 0.08;
         this[Paths.ShopBonus(Stat.ShopPrice)] = -0.2;
         this[Paths.CharacterBonus(3)] = 10;
+        foreach (var character in Characters.All) if (character.Path is { } path) this[path] = 2;
     }
 
     public bool Alive { get; set; } = true;
@@ -51,7 +52,7 @@ internal sealed class FakeGame : GameMemory, IGameMemoryFactory
     public double this[string path]
     {
         get { lock (_gate) return _values[path]; }
-        set { lock (_gate) _values[path] = _whole.Contains(path) || path.EndsWith(".stat") ? Math.Truncate(value) : (float)value; }
+        set { lock (_gate) _values[path] = _whole.Contains(path) || path.EndsWith(".stat") || path.EndsWith(".state") ? Math.Truncate(value) : (float)value; }
     }
 
     public Dictionary<string, double> Snapshot() { lock (_gate) return new(_values); }

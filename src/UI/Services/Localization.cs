@@ -58,6 +58,12 @@ public static class Localized
     public static readonly DependencyProperty HelpKeyProperty = DependencyProperty.RegisterAttached("HelpKey", typeof(string), typeof(Localized),
         new PropertyMetadata(null, (d, e) => Bind(d, System.Windows.Automation.AutomationProperties.HelpTextProperty, e.NewValue)));
 
+    /// <summary>The balloon that appears when the mouse rests on the element.</summary>
+    public static readonly DependencyProperty TipKeyProperty = DependencyProperty.RegisterAttached("TipKey", typeof(string), typeof(Localized),
+        new PropertyMetadata(null, (d, e) => Bind(d, FrameworkElement.ToolTipProperty, e.NewValue)));
+
+    public static string? GetTipKey(DependencyObject d) => (string?)d.GetValue(TipKeyProperty);
+    public static void SetTipKey(DependencyObject d, string? value) => d.SetValue(TipKeyProperty, value);
     public static string? GetHelpKey(DependencyObject d) => (string?)d.GetValue(HelpKeyProperty);
     public static void SetHelpKey(DependencyObject d, string? value) => d.SetValue(HelpKeyProperty, value);
     public static string? GetKey(DependencyObject d) => (string?)d.GetValue(KeyProperty);

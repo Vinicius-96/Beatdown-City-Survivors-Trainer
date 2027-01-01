@@ -1,5 +1,17 @@
 # Mudanças / Changelog
 
+## 1.1.0
+
+- Aceita também o Beatdown City Survivors 1.0.8.0.
+- Novo botão "Liberar personagem": mostra os 35 personagens do jogo, e você escolhe qual quer liberar. É permanente.
+- Cada mod tem uma descrição curta embaixo do nome. Com o mouse parado em cima, aparece a explicação completa.
+- A versão do jogo na janela vem do jogo aberto. Antes de conectar, aparece um traço.
+
+- Also accepts Beatdown City Survivors 1.0.8.0.
+- New "Unlock Character" button: it shows the 35 characters of the game, and you choose which one to unlock. It is permanent.
+- Each mod has a short description under its name. Rest the mouse on it to read the full explanation.
+- The game version in the window comes from the open game. A dash is shown until it connects.
+
 ## 1.0.0
 
 Primeira versão pública, para Beatdown City Survivors 1.0.7.0 (Microsoft Store e PC Game Pass).

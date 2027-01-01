@@ -6,6 +6,7 @@
 
 - Lê e muda alguns valores do jogo na memória, com as funções comuns do Windows para isso, e só enquanto você joga.
 - Escreve apenas em valores que já existem e confere cada um antes.
+- Libera de forma permanente o personagem que você escolher, trocando o estado dele na memória. Quem grava é o jogo.
 - Roda como usuário normal, sem pedir administrador.
 - Abre uma segunda cópia de si mesmo, sem janela. Se o trainer for encerrado à força, ela devolve os valores originais ao jogo e termina. Por isso aparecem dois processos no Gerenciador de Tarefas.
 - Leva dentro dele uma pequena DLL própria, `Trainer.Native.dll`, que é gravada na pasta do trainer e conferida antes de cada uso.
@@ -45,7 +46,7 @@ Só a versão mais nova recebe correções.
 
 ## English
 
-**What it does.** It reads and changes some of the game's values in memory while you play, using ordinary Windows functions and without administrator rights. A second, windowless copy of the trainer puts the original values back if the trainer is killed, so Task Manager shows two processes. A small DLL of its own, `Trainer.Native.dll`, travels inside the file, is written to the trainer's folder and is checked before every use.
+**What it does.** It reads and changes some of the game's values in memory while you play, using ordinary Windows functions and without administrator rights. It unlocks for good the character you choose, by changing its state in memory; the game does the saving. A second, windowless copy of the trainer puts the original values back if the trainer is killed, so Task Manager shows two processes. A small DLL of its own, `Trainer.Native.dll`, travels inside the file, is written to the trainer's folder and is checked before every use.
 
 **What it does not do.** It does not use the internet, send data, change game files, open your save, install drivers, inject code or start with Windows. It does not work around DRM, anti-cheat, licensing or Xbox accounts.
 

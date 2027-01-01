@@ -54,6 +54,18 @@ public sealed class GameTests(ITestOutputHelper output)
     ];
 
     [GameFact]
+    public void Every_character_of_the_list_is_known_by_the_game()
+    {
+        using var memory = new NativeGameMemoryFactory().Open(Game.Find()!.ProcessId);
+        foreach (var character in Characters.All)
+        {
+            var state = character.Read(memory);
+            output.WriteLine($"{character.Id}: {state}");
+            Assert.NotEqual(UnlockState.Unknown, state);
+        }
+    }
+
+    [GameFact]
     public void The_installed_game_is_the_version_that_was_checked()
     {
         var game = Game.Find()!;

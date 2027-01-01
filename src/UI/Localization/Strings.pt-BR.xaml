@@ -32,4 +32,17 @@
     <sys:String x:Key="Window.Minimize">Minimizar</sys:String>
     <sys:String x:Key="Window.Close">Fechar</sys:String>
     <sys:String x:Key="Window.Language">Idioma</sys:String>
+    <sys:String x:Key="Characters.Title">Personagens</sys:String>
+    <sys:String x:Key="Characters.Open">Liberar personagem</sys:String>
+    <sys:String x:Key="Characters.Back">Voltar</sys:String>
+    <sys:String x:Key="Characters.Subtitle">Escolha um personagem bloqueado para liberar.</sys:String>
+    <sys:String x:Key="Characters.Unlock">Liberar</sys:String>
+    <sys:String x:Key="Characters.State.Unknown">Abra o jogo para ver</sys:String>
+    <sys:String x:Key="Characters.State.Unlocked">Liberado</sys:String>
+    <sys:String x:Key="Characters.State.Locked">Bloqueado</sys:String>
+    <sys:String x:Key="Characters.Message.Waiting">Abra o jogo e espere a base aparecer.</sys:String>
+    <sys:String x:Key="Characters.Message.None">Todos os personagens já estão liberados.</sys:String>
+    <sys:String x:Key="Characters.Message.Choose">Liberar é permanente e fica no seu progresso.</sys:String>
+    <sys:String x:Key="Characters.Message.Done">Liberado! Feche um menu da base para o jogo salvar.</sys:String>
+    <sys:String x:Key="Characters.Message.Failed">Não foi possível liberar. Nada foi alterado.</sys:String>
 </ResourceDictionary>

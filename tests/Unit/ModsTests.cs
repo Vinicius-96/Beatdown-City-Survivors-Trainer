@@ -43,7 +43,7 @@ public sealed class ModsTests : IDisposable
         var folder = Path.Combine(Root.Folder, "src", "Games", "BeatdownCitySurvivors", "Localization");
         var keys = XDocument.Load(Path.Combine(folder, $"Strings.{language}.xaml")).Root!.Elements()
             .Where(e => e.Value.Trim().Length > 0).Select(e => e.Attributes().Single(a => a.Name.LocalName == "Key").Value).ToList();
-        var needed = _mods.Features.SelectMany(f => new[] { f.Metadata.NameKey, f.Metadata.DescriptionKey }).Concat(_mods.Features.Select(f => f.Metadata.Category).Distinct());
+        var needed = _mods.Features.SelectMany(f => new[] { f.Metadata.NameKey, f.Metadata.SummaryKey, f.Metadata.DescriptionKey }).Concat(Characters.All.Select(c => c.NameKey)).Concat(_mods.Features.Select(f => f.Metadata.Category).Distinct());
         Assert.Equal(needed.OrderBy(k => k, StringComparer.Ordinal), keys.OrderBy(k => k, StringComparer.Ordinal));
     }
 

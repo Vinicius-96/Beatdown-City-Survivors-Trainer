@@ -92,31 +92,32 @@
                     <ColumnDefinition Width="12" />
                     <ColumnDefinition Width="44" />
                 </Grid.ColumnDefinitions>
-                <Border Height="{StaticResource Size.HotkeyHeight}" VerticalAlignment="Top" Margin="0,11,0,0" CornerRadius="{StaticResource Radius.Badge}" Background="{StaticResource Brush.HotkeyBackground}">
+                <Border Height="{StaticResource Size.HotkeyHeight}" VerticalAlignment="Center" CornerRadius="{StaticResource Radius.Badge}" Background="{StaticResource Brush.HotkeyBackground}">
                     <c:CssText Text="{Binding Hotkey}" FontSize="{StaticResource FontSize.Caption}" FontWeight="Medium" LineHeight="26"
                                HorizontalAlignment="Center" Foreground="{StaticResource Brush.HotkeyText}" />
                 </Border>
-                <StackPanel x:Name="Texts" Grid.Column="2" VerticalAlignment="Top" Margin="0,14,0,0">
-                    <c:CssText s:Localized.Key="{Binding NameKey}" FontWeight="Medium" LineHeight="20" HorizontalAlignment="Left" />
+                <!-- The whole explanation is in the balloon; transparent so that it also appears between the letters. -->
+                <StackPanel x:Name="Texts" Grid.Column="2" VerticalAlignment="Center" Background="Transparent" s:Localized.TipKey="{Binding DescriptionKey}">
+                    <c:CssText s:Localized.Key="{Binding NameKey}" FontSize="{StaticResource FontSize.Secondary}" FontWeight="Medium" LineHeight="17" HorizontalAlignment="Left" />
+                    <c:CssText s:Localized.Key="{Binding SummaryKey}" FontSize="{StaticResource FontSize.Badge}" Foreground="{StaticResource Brush.TextSecondary}" LineHeight="14" HorizontalAlignment="Left" />
                     <Grid x:Name="Multiplier" Visibility="Collapsed">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition />
                             <ColumnDefinition Width="44" />
                         </Grid.ColumnDefinitions>
-                        <Slider Style="{StaticResource MultiplierSlider}" Maximum="{Binding LastStep}" Value="{Binding Step, Mode=TwoWay}"
+                        <Slider Style="{StaticResource MultiplierSlider}" Height="15" Maximum="{Binding LastStep}" Value="{Binding Step, Mode=TwoWay}"
                                 IsEnabled="{Binding CanUse}" s:Localized.NameKey="{Binding NameKey}" s:Localized.HelpKey="{Binding DescriptionKey}" />
-                        <c:CssText Grid.Column="1" Text="{Binding ValueText}" FontSize="{StaticResource FontSize.Secondary}" FontWeight="SemiBold"
-                                   LineHeight="22" HorizontalAlignment="Right" />
+                        <c:CssText Grid.Column="1" Text="{Binding ValueText}" FontSize="{StaticResource FontSize.Caption}" FontWeight="SemiBold"
+                                   LineHeight="15" HorizontalAlignment="Right" />
                     </Grid>
                 </StackPanel>
-                <c:ToggleSwitch Grid.Column="4" VerticalAlignment="Top" Margin="0,2,0,0" IsOn="{Binding IsOn}" Command="{Binding ToggleCommand}" IsEnabled="{Binding CanUse}"
+                <c:ToggleSwitch Grid.Column="4" VerticalAlignment="Center" IsOn="{Binding IsOn}" Command="{Binding ToggleCommand}" IsEnabled="{Binding CanUse}"
                                 s:Localized.NameKey="{Binding NameKey}" s:Localized.HelpKey="{Binding DescriptionKey}" />
             </Grid>
         </Border>
         <DataTemplate.Triggers>
             <DataTrigger Binding="{Binding HasValue}" Value="True">
                 <Setter TargetName="Multiplier" Property="Visibility" Value="Visible" />
-                <Setter TargetName="Texts" Property="Margin" Value="0,3,0,0" />
             </DataTrigger>
         </DataTemplate.Triggers>
     </DataTemplate>
@@ -127,6 +128,32 @@
             <c:CssText s:Localized.Key="{Binding NameKey}" FontSize="{StaticResource FontSize.CardTitle}" FontWeight="Bold" LineHeight="20" Margin="0,0,0,10" HorizontalAlignment="Left" />
             <ItemsControl ItemsSource="{Binding Features}" Focusable="False" />
         </StackPanel>
+    </DataTemplate>
+
+    <!-- CharacterCell: icon of the state + name + state -->
+    <DataTemplate DataType="{x:Type vm:CharacterViewModel}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="18" />
+                <ColumnDefinition Width="10" />
+                <ColumnDefinition />
+            </Grid.ColumnDefinitions>
+            <Path x:Name="Mark" Width="18" Height="18" VerticalAlignment="Center" UseLayoutRounding="False" SnapsToDevicePixels="False"
+                  Stroke="{StaticResource Brush.SwitchOff}" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                  Data="M4,8.5 H14 V15 H4 Z M6,8.5 V6 A3,3 0 0 1 12,6 V8.5" />
+            <StackPanel Grid.Column="2" VerticalAlignment="Center">
+                <c:CssText s:Localized.Key="{Binding NameKey}" FontSize="{StaticResource FontSize.Secondary}" FontWeight="Medium" LineHeight="18" HorizontalAlignment="Left" />
+                <c:CssText s:Localized.Key="{Binding StateKey}" FontSize="{StaticResource FontSize.Badge}" Foreground="{StaticResource Brush.TextSecondary}" LineHeight="15" HorizontalAlignment="Left" />
+            </StackPanel>
+        </Grid>
+        <DataTemplate.Triggers>
+            <DataTrigger Binding="{Binding State}" Value="Unknown"><Setter TargetName="Mark" Property="Data" Value="M5,9 H13" /></DataTrigger>
+            <DataTrigger Binding="{Binding CanChoose}" Value="True"><Setter TargetName="Mark" Property="Stroke" Value="{StaticResource Brush.Text}" /></DataTrigger>
+            <DataTrigger Binding="{Binding State}" Value="Unlocked">
+                <Setter TargetName="Mark" Property="Data" Value="M4,9.5 L7.5,13 L14,5.5" />
+                <Setter TargetName="Mark" Property="Stroke" Value="{StaticResource Brush.Accent}" />
+            </DataTrigger>
+        </DataTemplate.Triggers>
     </DataTemplate>
 
     <!-- Connection icon -->

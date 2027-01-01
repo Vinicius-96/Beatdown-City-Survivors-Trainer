@@ -16,6 +16,12 @@ public interface ITrainerController
     /// <summary>The connected game; null while there is no connection.</summary>
     DetectedGame? Game { get; }
 
+    /// <summary>Version of the game that is open, even if it is refused; null until one is found.</summary>
+    Version? GameVersion { get; }
+
+    /// <summary>What can be unlocked for good in the progress of the player.</summary>
+    IReadOnlyList<Unlockable> Unlockables { get; }
+
     /// <summary>Raised from any thread.</summary>
     event Action? Changed;
 
@@ -24,6 +30,12 @@ public interface ITrainerController
     void ResetAll();
     void Disconnect();
     void Reconnect();
+
+    /// <summary>The state of each of the <see cref="Unlockables"/>, in the same order.</summary>
+    IReadOnlyList<UnlockState> ReadUnlocks();
+
+    /// <summary>Unlocks for good. False if it was not possible; nothing is changed then.</summary>
+    bool Unlock(string id);
 }
 
 /// <summary>Detects the game, keeps the connection and drives the mods from one background loop.</summary>
@@ -50,8 +62,10 @@ public sealed class TrainerSession : ITrainerController
     private Task _loop = Task.CompletedTask;
 
     public TrainerSession(IGameDetector detector, IGameMemoryFactory factory, CompatibilityCatalog catalog,
-        FeatureManager features, ILog log, TimeSpan? searchInterval = null, TimeSpan? tickInterval = null, RestoreJournal? journal = null)
+        FeatureManager features, ILog log, TimeSpan? searchInterval = null, TimeSpan? tickInterval = null, RestoreJournal? journal = null,
+        IReadOnlyList<Unlockable>? unlockables = null)
     {
+        Unlockables = unlockables ?? [];
         (_detector, _factory, _catalog, _features, _log, _journal) = (detector, factory, catalog, features, log, journal);
         _searchInterval = searchInterval ?? TimeSpan.FromSeconds(1);
         _tickInterval = tickInterval ?? TimeSpan.FromMilliseconds(33);
@@ -69,6 +83,8 @@ public sealed class TrainerSession : ITrainerController
     public IReadOnlyList<Feature> Features => _features.Features;
     public int ActiveCount => _features.ActiveCount;
     public DetectedGame? Game { get; private set; }
+    public Version? GameVersion { get; private set; }
+    public IReadOnlyList<Unlockable> Unlockables { get; }
 
     public void Start()
     {
@@ -103,6 +119,24 @@ public sealed class TrainerSession : ITrainerController
             _state.MoveTo(ConnectionState.Detecting);
         }
         if (_wake.CurrentCount == 0) _wake.Release();
+    }
+
+    public IReadOnlyList<UnlockState> ReadUnlocks()
+    {
+        lock (_gate) return [.. Unlockables.Select(item => item.Read(_memory))];
+    }
+
+    public bool Unlock(string id)
+    {
+        lock (_gate)
+        {
+            var item = Unlockables.FirstOrDefault(u => u.Id == id);
+            if (_memory is null || item is null) return false;
+            var done = item.Unlock(_memory);
+            if (done) _log.Info("Unlock", $"{id} unlocked for good");
+            else _log.Warn("Unlock", $"{id} could not be unlocked");
+            return done;
+        }
     }
 
     public async Task DisposeAsync()
@@ -153,10 +187,12 @@ public sealed class TrainerSession : ITrainerController
         if (game is null)
         {
             _refusedProcess = null;
+            GameVersion = null;
             _state.MoveTo(ConnectionState.WaitingForGame);
             return;
         }
         if (game.ProcessId == _refusedProcess) return;
+        GameVersion = game.PackageVersion;
         if (!ConnectionStateMachine.CanMove(State, ConnectionState.Connecting)) _state.MoveTo(ConnectionState.WaitingForGame);
         _state.MoveTo(ConnectionState.Connecting);
         Connect(game);
@@ -206,6 +242,7 @@ public sealed class TrainerSession : ITrainerController
     private void Close()
     {
         Game = null;
+        GameVersion = null;
         if (_memory is null) return;
         _features.Detach();
         _memory.Dispose();

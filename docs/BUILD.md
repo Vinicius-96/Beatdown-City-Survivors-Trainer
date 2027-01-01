@@ -18,7 +18,7 @@ Feche o trainer e o jogo e rode:
 pwsh scripts/build.ps1
 ```
 
-O script compila o programa, roda os testes e cria `release/BeatdownCitySurvivors_Trainer_v1.0.0.exe`. A primeira vez baixa o GoogleTest e os pacotes de teste. O SHA-256 do arquivo compilado por você pode ser diferente do publicado.
+O script compila o programa, roda os testes e cria `release/BeatdownCitySurvivors_Trainer_v1.1.0.exe`. A primeira vez baixa o GoogleTest e os pacotes de teste. O SHA-256 do arquivo compilado por você pode ser diferente do publicado.
 
 ## Pastas
 
@@ -40,7 +40,7 @@ If you only want to use the trainer, you do not need this: download the ready-ma
 
 **What to install:** Windows 11 x64, PowerShell 7, the .NET 10 SDK and Visual Studio Build Tools 2022 with C++, the Windows 11 SDK and CMake.
 
-**Building:** close the trainer and the game and run `pwsh scripts/build.ps1`. It compiles the program, runs the tests and creates `release/BeatdownCitySurvivors_Trainer_v1.0.0.exe`. The first time, it downloads GoogleTest and the test packages. The SHA-256 of the file you compile may be different from the published one.
+**Building:** close the trainer and the game and run `pwsh scripts/build.ps1`. It compiles the program, runs the tests and creates `release/BeatdownCitySurvivors_Trainer_v1.1.0.exe`. The first time, it downloads GoogleTest and the test packages. The SHA-256 of the file you compile may be different from the published one.
 
 **Folders:** `src/Games` has what belongs to this game, `src/Core` the mod rules and the connection, `src/Native` the C++ part that reads and changes memory, `src/UI` the window, and `tests` the automated tests.
 

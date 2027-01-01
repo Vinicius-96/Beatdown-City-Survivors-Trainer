@@ -9,6 +9,9 @@ public sealed record FeatureMetadata(
     string Id, string NameKey, string DescriptionKey, string Category, HotkeyGesture Hotkey,
     FeatureType Type, IReadOnlyList<double> Values)
 {
+    /// <summary>A few words under the name; the description says everything.</summary>
+    public string SummaryKey => NameKey + ".Summary";
+
     /// <summary>The value that leaves the game unchanged.</summary>
     public double DefaultValue => Values.Count > 0 ? Values[0] : 1;
     public double MinimumValue => DefaultValue;

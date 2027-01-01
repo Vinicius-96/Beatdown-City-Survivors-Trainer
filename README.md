@@ -1,6 +1,6 @@
 # Beatdown City Survivors Trainer
 
-Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na versão da Microsoft Store e do PC Game Pass. São 18 mods em um único arquivo, sem instalação e sem pedir administrador.
+Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na versão da Microsoft Store e do PC Game Pass. São 18 mods e a opção de liberar personagens, em um único arquivo, sem instalação e sem pedir administrador.
 
 ![Janela do trainer com os 18 mods](interface.png)
 
@@ -8,35 +8,48 @@ Trainer gratuito para jogar **Beatdown City Survivors** sozinho e offline, na ve
 
 > **Projeto independente.** Não é um produto oficial e não tem vínculo com a NuChallenger nem com a Microsoft. Beatdown City Survivors pertence aos seus donos.
 
-> **Aviso sobre o antivírus:** em 30/12/2026, a Microsoft analisou este arquivo, concluiu que ele não é malware e removeu a detecção. Se o antivírus ainda acusar, atualize-o e baixe de novo. Como o trainer não tem assinatura digital, o Windows ainda pode mostrar um aviso ao abrir. Se ele for bloqueado, não desligue sua proteção.
+> **Aviso sobre o antivírus:** o arquivo da versão 1.1.0 é novo e ainda não foi analisado pela Microsoft. Na versão 1.0.0, ela concluiu em 30/12/2026 que o arquivo não era malware e removeu a detecção. Como o trainer não tem assinatura digital, o Windows pode mostrar um aviso ao abrir. Se ele for bloqueado, não desligue sua proteção.
 
 ## Versões e requisitos
 
 | | |
 |---|---|
-| Trainer | 1.0.0 |
-| Jogo | 1.0.7.0, a única versão aceita |
+| Trainer | 1.1.0 |
+| Jogo | 1.0.8.0 e 1.0.7.0 |
 | Loja | Compatível com Microsoft Store e PC Game Pass |
 | Windows | Windows 11 |
 | Idiomas | Português e inglês |
 | Linguagens de programação | C#, C++, XAML e PowerShell |
 
-Em qualquer outra versão do jogo, os mods ficam desligados de propósito. A versão da Steam não é compatível.
+A janela mostra a versão do jogo assim que se conecta. Em qualquer outra versão, os mods ficam desligados de propósito. A versão da Steam não é compatível.
 
 ## Como usar
 
-1. Baixe `BeatdownCitySurvivors_Trainer_v1.0.0.exe` na página **Releases** deste repositório.
+1. Baixe `BeatdownCitySurvivors_Trainer_v1.1.0.exe` na página **Releases** deste repositório.
 2. Abra o trainer e o jogo, em qualquer ordem. A conexão é automática.
-3. Comece uma partida. Na base, os mods ficam indisponíveis.
+3. Comece uma partida. Na base, os mods ficam indisponíveis; só **Liberar personagem** funciona.
 4. Ligue os mods pela janela ou pelos atalhos.
 
 "Num" é o teclado numérico, com o Num Lock ligado. "Ctrl" funciona com os números de cima e com os do teclado numérico. **Redefinir tudo** desliga todos os mods, e fechar o trainer também.
 
 Para remover, apague o arquivo e a pasta `%LOCALAPPDATA%\Beatdown City Survivors Trainer`.
 
+## Liberar personagem
+
+![Lista de personagens, com os liberados e os bloqueados](personagens.png)
+
+A lista mostra os 35 personagens do jogo, e você escolhe qual quer liberar.
+
+1. Abra o jogo e espere a base aparecer.
+2. No trainer, clique em **Liberar personagem**, ao lado do nome do jogo.
+3. Escolha um personagem bloqueado e clique em **Liberar**.
+4. No jogo, abra e feche um menu da base para ele salvar.
+
+Liberar é permanente: desligar ou fechar o trainer não desfaz.
+
 ## Mods
 
-Os multiplicadores vão de 1 a 10.
+Os multiplicadores vão de 1 a 10. Com o mouse parado no nome de um mod, a janela mostra a explicação completa.
 
 | Atalho | Mod | O que faz |
 |---|---|---|
@@ -62,7 +75,7 @@ Os multiplicadores vão de 1 a 10.
 ## Antes de usar, saiba
 
 - **Só para um jogador e offline.**
-- **O que você ganha fica no save.** No fim da partida, o dinheiro e as fichas que sobraram viram dinheiro permanente, e isso não tem volta.
+- **O que você ganha fica no save.** No fim da partida, o dinheiro e as fichas que sobraram viram dinheiro permanente. O personagem liberado também fica. Isso não tem volta.
 
 ## Segurança
 
@@ -75,13 +88,13 @@ O trainer não usa a internet, não coleta dados, não altera arquivos do jogo e
 No PowerShell, na pasta do download:
 
 ```powershell
-Get-FileHash .\BeatdownCitySurvivors_Trainer_v1.0.0.exe
+Get-FileHash .\BeatdownCitySurvivors_Trainer_v1.1.0.exe
 ```
 
 O resultado deve ser igual a este SHA-256, sem diferença entre maiúsculas e minúsculas:
 
 ```text
-f8614fd792fa20ba608578558acfe42950560fbbc69d6ac5106ddc542b570c46
+dab16a1a7b6522f70e9894d87eb5e39568e90a44dfff540f9bd43aeb0812c2e7
 ```
 
 Isso prova que o arquivo é o mesmo que foi publicado, não que ele é livre de riscos.

@@ -10,13 +10,13 @@
     <Border x:Name="Frame" Background="{DynamicResource Brush.Window}" BorderBrush="{DynamicResource Brush.WindowBorder}" BorderThickness="1" CornerRadius="{DynamicResource Radius.Window}">
         <Grid>
             <Grid.RowDefinitions>
-                <RowDefinition Height="76" />
+                <RowDefinition Height="72" />
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="59" />
                 <RowDefinition Height="16" />
                 <RowDefinition />
-                <RowDefinition Height="80" />
-                <RowDefinition Height="40" />
+                <RowDefinition Height="70" />
+                <RowDefinition Height="36" />
             </Grid.RowDefinitions>
 
             <!-- Header; its empty area moves the window -->
@@ -64,6 +64,17 @@
                         </Style>
                     </c:CoverCard.Style>
                 </c:CoverCard>
+                <c:ActionButton x:Name="CharactersButton" DockPanel.Dock="Right" VerticalAlignment="Center" Command="{Binding Characters.OpenCommand}" Click="OnCharacters" s:Localized.NameKey="Characters.Open"
+                                Icon="M3.5,7.5 H12.5 V14 H3.5 Z M5.5,7.5 V5 A2.5,2.5 0 0 1 10.3,4">
+                    <c:ActionButton.Style>
+                        <Style TargetType="c:ActionButton" BasedOn="{StaticResource {x:Type c:ActionButton}}">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Characters.HasItems}" Value="False"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </c:ActionButton.Style>
+                    <c:CssText s:Localized.Key="Characters.Open" FontWeight="Medium" />
+                </c:ActionButton>
                 <Grid VerticalAlignment="Center">
                     <Grid.Style>
                         <Style TargetType="Grid">
@@ -76,13 +87,6 @@
                         <c:CssText Text="{Binding GameName}" FontSize="{DynamicResource FontSize.GameTitle}" FontWeight="SemiBold" LineHeight="34" LetterSpacing="-0.28" HorizontalAlignment="Left" />
                         <Control Template="{DynamicResource PlatformBadge}" Focusable="False" HorizontalAlignment="Left" Margin="0,8,0,0" />
                         <StackPanel x:Name="GameVersion" Orientation="Horizontal" HorizontalAlignment="Left" Margin="0,8,0,0">
-                            <StackPanel.Style>
-                                <Style TargetType="StackPanel">
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding GameVersion}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </StackPanel.Style>
                             <c:CssText s:Localized.Key="Label.Version" FontSize="{DynamicResource FontSize.Caption}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="18" />
                             <c:CssText Text="{Binding GameVersion}" FontSize="{DynamicResource FontSize.Caption}" FontWeight="SemiBold" LineHeight="18" Margin="5,0,0,0" />
                         </StackPanel>
@@ -197,6 +201,64 @@
                     <c:CssText Text="{Binding Version}" Foreground="{DynamicResource Brush.Text}" FontWeight="SemiBold" Margin="5,0,0,0" />
                 </StackPanel>
             </Grid>
+
+            <!-- Characters: covers everything below the header while it is open -->
+            <Border x:Name="CharactersPanel" Grid.Row="1" Grid.RowSpan="6" Background="{DynamicResource Brush.Window}" CornerRadius="0,0,9,9" KeyboardNavigation.TabNavigation="Cycle">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Visibility" Value="Collapsed" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding Characters.IsOpen}" Value="True"><Setter Property="Visibility" Value="Visible" /></DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <DockPanel Margin="24,6,24,20" DataContext="{Binding Characters}">
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+                        <c:ActionButton DockPanel.Dock="Right" VerticalAlignment="Center" Command="{Binding CloseCommand}" Click="OnCharactersClosed" s:Localized.NameKey="Characters.Back" Icon="M9.5,3 L4.5,8 L9.5,13 M5,8 H13">
+                            <c:CssText s:Localized.Key="Characters.Back" FontWeight="Medium" />
+                        </c:ActionButton>
+                        <StackPanel HorizontalAlignment="Left">
+                            <c:CssText s:Localized.Key="Characters.Title" FontSize="{DynamicResource FontSize.GameTitle}" FontWeight="SemiBold" LineHeight="34" HorizontalAlignment="Left" />
+                            <c:CssText s:Localized.Key="Characters.Subtitle" FontSize="{DynamicResource FontSize.Secondary}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="20" HorizontalAlignment="Left" />
+                        </StackPanel>
+                    </DockPanel>
+                    <Grid DockPanel.Dock="Bottom" Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition />
+                            <ColumnDefinition Width="16" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center" AutomationProperties.LiveSetting="Polite">
+                            <c:CssText s:Localized.Key="{Binding Selected.NameKey}" FontWeight="SemiBold" LineHeight="20" HorizontalAlignment="Left">
+                                <c:CssText.Style>
+                                    <Style TargetType="c:CssText">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Selected}" Value="{x:Null}"><Setter Property="Visibility" Value="Collapsed" /></DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </c:CssText.Style>
+                            </c:CssText>
+                            <c:CssText s:Localized.Key="{Binding MessageKey}" FontSize="{DynamicResource FontSize.Secondary}" Foreground="{DynamicResource Brush.TextSecondary}" LineHeight="20" HorizontalAlignment="Left" />
+                        </StackPanel>
+                        <c:ActionButton Grid.Column="2" Command="{Binding UnlockCommand}" IsEnabled="{Binding CanUnlock}" s:Localized.NameKey="Characters.Unlock" Icon="M3.5,7.5 H12.5 V14 H3.5 Z M5.5,7.5 V5 A2.5,2.5 0 0 1 10.3,4">
+                            <c:CssText s:Localized.Key="Characters.Unlock" FontWeight="Medium" />
+                        </c:ActionButton>
+                    </Grid>
+                    <ListBox x:Name="CharacterList" VerticalAlignment="Top" ItemsSource="{Binding Items}" SelectedItem="{Binding Selected}" ItemContainerStyle="{DynamicResource ChoiceCell}"
+                             s:Localized.NameKey="Characters.Title" KeyboardNavigation.DirectionalNavigation="Contained" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                        <ListBox.Template>
+                            <ControlTemplate TargetType="ListBox">
+                                <Border Padding="8" Background="{DynamicResource Brush.Card}" BorderBrush="{DynamicResource Brush.CardBorder}" BorderThickness="1" CornerRadius="{DynamicResource Radius.Card}">
+                                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False"><ItemsPresenter /></ScrollViewer>
+                                </Border>
+                            </ControlTemplate>
+                        </ListBox.Template>
+                        <ListBox.ItemsPanel>
+                            <ItemsPanelTemplate><UniformGrid Columns="3" /></ItemsPanelTemplate>
+                        </ListBox.ItemsPanel>
+                    </ListBox>
+                </DockPanel>
+            </Border>
         </Grid>
     </Border>
 </Window>

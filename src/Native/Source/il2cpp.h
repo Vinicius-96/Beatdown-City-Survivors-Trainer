@@ -37,8 +37,9 @@ private:
         Bool = 0x02, Int32 = 0x08, UInt32 = 0x09, Int64 = 0x0A, UInt64 = 0x0B, Single = 0x0C, Double = 0x0D,
         String = 0x0E, ValueType = 0x11, Class = 0x12, Array = 0x14, Generic = 0x15, Object = 0x1C, Vector = 0x1D
     };
-    struct Field { std::uint64_t owner = 0; std::int32_t offset = 0; Kind kind{}; bool is_static = false; };
-    struct Place { Access status = Access::NotFound; std::uint64_t address = 0; Kind kind{}; };
+    struct Field { std::uint64_t owner = 0; std::int32_t offset = 0; Kind kind{}; bool is_static = false, is_whole = false; };
+    // is_whole: a value of the game's own type that is known to take four bytes, such as an enum.
+    struct Place { Access status = Access::NotFound; std::uint64_t address = 0; Kind kind{}; bool is_whole = false; };
 
     Il2Cpp() = default;
     static bool is_reference(Kind kind) noexcept;

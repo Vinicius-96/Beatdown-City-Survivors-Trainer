@@ -32,4 +32,17 @@
     <sys:String x:Key="Window.Minimize">Minimize</sys:String>
     <sys:String x:Key="Window.Close">Close</sys:String>
     <sys:String x:Key="Window.Language">Language</sys:String>
+    <sys:String x:Key="Characters.Title">Characters</sys:String>
+    <sys:String x:Key="Characters.Open">Unlock Character</sys:String>
+    <sys:String x:Key="Characters.Back">Back</sys:String>
+    <sys:String x:Key="Characters.Subtitle">Choose a locked character to unlock.</sys:String>
+    <sys:String x:Key="Characters.Unlock">Unlock</sys:String>
+    <sys:String x:Key="Characters.State.Unknown">Open the game to see</sys:String>
+    <sys:String x:Key="Characters.State.Unlocked">Unlocked</sys:String>
+    <sys:String x:Key="Characters.State.Locked">Locked</sys:String>
+    <sys:String x:Key="Characters.Message.Waiting">Open the game and wait for the base to appear.</sys:String>
+    <sys:String x:Key="Characters.Message.None">Every character is already unlocked.</sys:String>
+    <sys:String x:Key="Characters.Message.Choose">Unlocking is permanent and stays in your progress.</sys:String>
+    <sys:String x:Key="Characters.Message.Done">Unlocked! Close a menu at the base so the game saves.</sys:String>
+    <sys:String x:Key="Characters.Message.Failed">It could not be unlocked. Nothing was changed.</sys:String>
 </ResourceDictionary>

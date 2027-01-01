@@ -26,6 +26,21 @@ public partial class TrainerWindow : Window
     private void OnDrag(object sender, MouseButtonEventArgs e) { if (e.ButtonState == MouseButtonState.Pressed) DragMove(); }
     private void OnMinimize(object sender, RoutedEventArgs e) => WindowState = WindowState.Minimized;
     private void OnClose(object sender, RoutedEventArgs e) => Close();
+    // The keyboard follows the panel: into the list when it opens and back to the button when it closes.
+    private void OnCharacters(object sender, RoutedEventArgs e) => Dispatcher.BeginInvoke(() => CharacterList.Focus());
+    private void OnCharactersClosed(object sender, RoutedEventArgs e) => Dispatcher.BeginInvoke(() => CharactersButton.Focus());
+
+    protected override void OnPreviewKeyDown(KeyEventArgs e)
+    {
+        if (e.Key == Key.Escape && DataContext is MainViewModel { Characters: { IsOpen: true } characters })
+        {
+            characters.IsOpen = false;
+            CharactersButton.Focus();
+            e.Handled = true;
+        }
+        base.OnPreviewKeyDown(e);
+    }
+
     private void OnLanguage(object sender, RoutedEventArgs e) => LanguageMenu.IsOpen = true;
     private void OnLanguageChosen(object sender, RoutedEventArgs e) => LanguageMenu.IsOpen = false;
 }
